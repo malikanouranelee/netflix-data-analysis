@@ -1,36 +1,51 @@
-# Analyse des Données Netflix 🎬
+# Netflix Data Analysis
 
-## Description
-Analyse d'un dataset public Netflix (8807 titres) avec SQL avancé et Python.
-Projet réalisé dans le cadre d'un apprentissage en Data Analysis.
+A Python and MySQL project exploring a public Netflix catalog dataset of 8,807 titles. The goal is to transform raw catalog records into a relational database and answer analytical questions with SQL.
 
-## Technologies utilisées
-- MySQL 9.6
-- Python 3 (pandas, mysql-connector)
-- MySQL Workbench
+## Project structure
 
-## Structure du projet
-- `data/` : Dataset Netflix (netflix_titles.csv)
-- `sql/01_create_tables.sql` : Création des tables
-- `sql/03_queries.sql` : Requêtes business
-- `sql/04_indexes.sql` : Optimisation des requêtes
-- `python/clean_import.py` : Nettoyage et import des données
+| Path | Purpose |
+| --- | --- |
+| [data/netflix_titles.csv](data/netflix_titles.csv) | Source dataset |
+| [python/clean_import.py](python/clean_import.py) | Data cleaning and database import |
+| [sql/01_create_tables.sql](sql/01_create_tables.sql) | Database schema |
+| [sql/03_queries.sql](sql/03_queries.sql) | Analytical queries |
+| [sql/04_index.sql](sql/04_index.sql) | Index optimization |
 
-## Modélisation
-Base de données relationnelle avec 7 tables :
-- titles, countries, directors, genres
-- title_country, title_director, title_genre
+## Getting started
 
-## Résultats des analyses
-1. **Pays** : Les USA dominent avec 3690 contenus
-2. **Évolution** : Pic de production entre 2018 et 2020
-3. **Réalisateurs** : Top 10 des plus présents sur la plateforme
-4. **Durée** : Durée moyenne des films par pays
-5. **Genres** : Classement des genres les plus populaires
+Install Python 3 and MySQL. Clone the repository, then install the Python dependencies:
 
-## Techniques SQL utilisées
-- JOIN complexes
-- CTE (WITH)
-- Fonctions fenêtres (RANK, SUM OVER)
-- REGEXP_REPLACE
-- Index pour optimisation
+```bash
+git clone https://github.com/malikanouranelee/netflix-data-analysis.git
+cd netflix-data-analysis
+python -m pip install pandas mysql-connector-python
+```
+
+Execute `sql/01_create_tables.sql` on a fresh MySQL development instance. Configure your credentials through environment variables: MYSQL_HOST (default localhost), MYSQL_PORT (default 3307), MYSQL_USER (default root), MYSQL_DATABASE (default netflix_db), and required MYSQL_PASSWORD. Set the password locally, never commit it.
+
+Run from the repository root:
+
+```bash
+python python/clean_import.py
+```
+
+Then run the analytical queries and optionally the index script using MySQL Workbench.
+
+## Relational model
+
+Seven tables: titles, countries, directors, genres, title_country, title_director, title_genre.
+
+## Reported findings
+
+- United States: 3,690 associated titles.
+- Production activity peaks between 2018 and 2020, as reported in the original project.
+- Additional analyses cover directors, movie duration by country and genre distribution.
+
+Country associations may overlap; these results describe the dataset rather than the current Netflix catalog.
+
+## Techniques
+
+Python, pandas, MySQL, JOIN, CTE, window functions (RANK, SUM OVER), REGEXP_REPLACE and indexes.
+
+Results are retained from the original project and have not been independently recalculated.
