@@ -1,19 +1,21 @@
+import os
+from pathlib import Path
 import pandas as pd
 import mysql.connector
 
 # ── 1. CONNEXION À MYSQL
 conn = mysql.connector.connect(
-    host="localhost",
-    port=3307,
-    user="root",
-    password="Mouliomlea@2007",  
-    database="netflix_db"
+    host=os.getenv("MYSQL_HOST", "localhost"),
+    port=int(os.getenv("MYSQL_PORT", "3307")),
+    user=os.getenv("MYSQL_USER", "root"),
+    password=os.environ["MYSQL_PASSWORD"],
+    database=os.getenv("MYSQL_DATABASE", "netflix_db")
 )
 cursor = conn.cursor()
 print("✅ Connexion réussie !")
 
 # ── 2. CHARGEMENT DU CSV
-df = pd.read_csv('../data/netflix_titles.csv')
+df = pd.read_csv(Path(__file__).resolve().parents[1] / "data" / "netflix_titles.csv")
 print(f"✅ Dataset chargé : {len(df)} lignes")
 
 # ── 3. NETTOYAGE
